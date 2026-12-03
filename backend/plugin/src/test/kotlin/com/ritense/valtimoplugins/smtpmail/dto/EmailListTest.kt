@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.smtpmail.dto
 
-import com.fasterxml.jackson.core.type.TypeReference
 import com.ritense.valtimo.contract.json.MapperSingleton
 import com.ritense.valtimoplugins.smtpmail.BaseTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -25,6 +24,8 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import tools.jackson.core.JacksonException
+import tools.jackson.core.type.TypeReference
 
 class EmailListTest : BaseTest() {
     private val objectMapper = MapperSingleton.get()
@@ -60,12 +61,12 @@ class EmailListTest : BaseTest() {
 
     @Test
     fun `rejects an element that is not a string`() {
-        assertThrows<IllegalArgumentException> { convert(listOf(42)) }
+        assertThrows<JacksonException> { convert(listOf(42)) }
     }
 
     @Test
     fun `rejects an object`() {
-        assertThrows<IllegalArgumentException> { convert(mapOf("email" to "jan@example.com")) }
+        assertThrows<JacksonException> { convert(mapOf("email" to "jan@example.com")) }
     }
 
     @Test
@@ -79,7 +80,7 @@ class EmailListTest : BaseTest() {
     /** The reason EmailList exists; should this ever start passing, drop it for List<Email>. */
     @Test
     fun `a plain list of Email does not bind a single string`() {
-        assertThrows<IllegalArgumentException> {
+        assertThrows<JacksonException> {
             objectMapper.convertValue("jan@example.com", object : TypeReference<List<Email>>() {})
         }
     }
