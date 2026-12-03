@@ -16,12 +16,13 @@
 
 package com.ritense.valtimoplugins.smtpmail.dto
 
-import com.fasterxml.jackson.core.type.TypeReference
 import com.ritense.valtimo.contract.json.MapperSingleton
 import com.ritense.valtimoplugins.smtpmail.BaseTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import tools.jackson.core.JacksonException
+import tools.jackson.core.type.TypeReference
 
 class ResourceIdListTest : BaseTest() {
     private val objectMapper = MapperSingleton.get()
@@ -54,19 +55,19 @@ class ResourceIdListTest : BaseTest() {
 
     @Test
     fun `rejects an element that is not a string`() {
-        assertThrows<IllegalArgumentException> { convert(listOf(42)) }
+        assertThrows<JacksonException> { convert(listOf(42)) }
     }
 
     @Test
     fun `rejects an object`() {
-        assertThrows<IllegalArgumentException> { convert(mapOf("id" to "file-1")) }
+        assertThrows<JacksonException> { convert(mapOf("id" to "file-1")) }
     }
 
     /** The reason ResourceIdList exists; should these ever start passing, drop it for List<String>. */
     @Test
     fun `a plain list of String binds neither a single id nor a cleared field`() {
         listOf("file-1", "").forEach { value ->
-            assertThrows<IllegalArgumentException> {
+            assertThrows<JacksonException> {
                 objectMapper.convertValue(value, object : TypeReference<List<String>>() {})
             }
         }
