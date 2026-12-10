@@ -18,7 +18,7 @@ package com.ritense.valtimoplugins.smtpmail.dto
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
-import com.fasterxml.jackson.databind.JsonNode
+import tools.jackson.databind.JsonNode
 
 /** The ids of the attachments field, accepting a single or separated id, a cleared field or a list. */
 data class ResourceIdList(
@@ -33,16 +33,16 @@ data class ResourceIdList(
         fun of(node: JsonNode): ResourceIdList =
             when {
                 node.isNull -> ResourceIdList(emptyList())
-                node.isTextual -> ResourceIdList(node.textValue().split(ID_SEPARATOR).withoutBlanks())
-                node.isArray -> ResourceIdList(node.map { it.textValueOrFail() }.withoutBlanks())
+                node.isString -> ResourceIdList(node.stringValue().split(ID_SEPARATOR).withoutBlanks())
+                node.isArray -> ResourceIdList(node.values().map { it.textValueOrFail() }.withoutBlanks())
                 else -> throw IllegalArgumentException("Expected a file id or a list of file ids, but got: $node")
             }
 
         private fun List<String>.withoutBlanks() = map { it.trim() }.filter { it.isNotEmpty() }
 
         private fun JsonNode.textValueOrFail(): String {
-            require(isTextual) { "Expected a file id, but got: $this" }
-            return textValue()
+            require(isString) { "Expected a file id, but got: $this" }
+            return stringValue()
         }
     }
 }
