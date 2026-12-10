@@ -1,5 +1,15 @@
 # Release notes
 
+## Externe plugin 0.1.0
+
+Eerste versie van deze plugin als externe plugin, naast de bestaande plugin.
+
+- Te gebruiken met de plugin **Mail**: je bouwblokken versturen e-mail via Mail, en jij kiest deze plugin
+  als mailprovider.
+- Draait als app die je onder **Externe plugins** verbindt.
+
+Zie de [handleiding](externe-plugin.md).
+
 ## 2.0.14
 
 ### Gewijzigd gedrag

@@ -1,0 +1,411 @@
+{
+  "pluginId": "ritense.smtp-mail",
+  "version": "0.1.0",
+  "provider": "Ritense",
+  "logo": "logo.svg",
+  "compatibility": {
+    "minGzacVersion": "13.56.0"
+  },
+  "translations": {
+    "en": {
+      "name": "SMTP mail",
+      "description": "Sends mail through your own SMTP server.",
+      "config.host.label": "Host",
+      "config.host.tooltip": "Host name of the SMTP server, for example smtp.example.com.",
+      "config.host.placeholder": "smtp.example.com",
+      "config.port.label": "Port",
+      "config.port.tooltip": "Port of the SMTP server. Usually 587 for STARTTLS, 465 for implicit TLS or 25.",
+      "config.protocol.label": "Protocol",
+      "config.protocol.tooltip": "smtp connects unencrypted and upgrades with STARTTLS when that is enabled. smtps connects over TLS from the start.",
+      "config.protocol.options.smtp": "smtp",
+      "config.protocol.options.smtps": "smtps",
+      "config.auth.label": "Authentication",
+      "config.auth.tooltip": "Log in to the SMTP server with the username and password below. Both are required when this is on.",
+      "config.username.label": "Username",
+      "config.username.tooltip": "Account used to log in to the SMTP server.",
+      "config.password.label": "Password",
+      "config.password.tooltip": "Password of the SMTP account. Stored encrypted; leave empty on edit to keep the stored password.",
+      "config.startTlsEnable.label": "Enable STARTTLS",
+      "config.startTlsEnable.tooltip": "Encrypt the connection. On port 465 the connection uses TLS from the start; on any other port STARTTLS is required and the mail is never sent unencrypted.",
+      "config.defaultFrom.label": "Default sender's email address",
+      "config.defaultFrom.tooltip": "Used when a mail names no sender. Leave empty to require a sender on every mail.",
+      "config.defaultFrom.placeholder": "noreply@example.com",
+      "config.defaultFromName.label": "Default sender name",
+      "config.defaultFromName.tooltip": "The name recipients see when the default sender is used. Leave empty to show the email address.",
+      "action.send-mail.to.label": "Recipients",
+      "action.send-mail.to.tooltip": "One or more recipients, separated by a comma or a semicolon, for example a@example.com, Jane Doe <jane@example.com>.",
+      "action.send-mail.cc.label": "CC",
+      "action.send-mail.cc.tooltip": "One or more cc recipients, separated by a comma or a semicolon.",
+      "action.send-mail.bcc.label": "BCC",
+      "action.send-mail.bcc.tooltip": "One or more bcc recipients, separated by a comma or a semicolon.",
+      "action.send-mail.replyTo.label": "Reply to",
+      "action.send-mail.replyTo.tooltip": "One or more addresses that replies go to, separated by a comma or a semicolon. Leave empty to reply to the sender.",
+      "action.send-mail.from.label": "Sender's email address",
+      "action.send-mail.from.tooltip": "The email address the mail is sent from. Leave empty to use the default sender of the configuration. The SMTP server must allow this account to send as this address.",
+      "action.send-mail.from.placeholder": "noreply@example.com",
+      "action.send-mail.fromName.label": "Sender name",
+      "action.send-mail.fromName.tooltip": "The name recipients see as the sender. Leave empty to show the email address.",
+      "action.send-mail.subject.label": "Subject",
+      "action.send-mail.subject.tooltip": "The subject of the mail.",
+      "action.send-mail.content.label": "Text of the mail",
+      "action.send-mail.content.tooltip": "The HTML text of the mail. Usually a process variable, for example pv:mailHtml, that an earlier step made."
+    },
+    "nl": {
+      "name": "SMTP-mail",
+      "description": "Verstuurt mail via je eigen SMTP-server.",
+      "config.host.label": "Host",
+      "config.host.tooltip": "Hostnaam van de SMTP-server, bijvoorbeeld smtp.example.com.",
+      "config.host.placeholder": "smtp.example.com",
+      "config.port.label": "Poort",
+      "config.port.tooltip": "Poort van de SMTP-server. Meestal 587 voor STARTTLS, 465 voor directe TLS of 25.",
+      "config.protocol.label": "Protocol",
+      "config.protocol.tooltip": "smtp maakt een onversleutelde verbinding en schakelt over op STARTTLS als dat aan staat. smtps maakt meteen een TLS-verbinding.",
+      "config.protocol.options.smtp": "smtp",
+      "config.protocol.options.smtps": "smtps",
+      "config.auth.label": "Authenticatie",
+      "config.auth.tooltip": "Log in op de SMTP-server met de gebruikersnaam en het wachtwoord hieronder. Als dit aan staat, zijn ze allebei verplicht.",
+      "config.username.label": "Gebruikersnaam",
+      "config.username.tooltip": "Account waarmee je inlogt op de SMTP-server.",
+      "config.password.label": "Wachtwoord",
+      "config.password.tooltip": "Wachtwoord van het SMTP-account. Wordt versleuteld opgeslagen; laat het leeg bij bewerken om het opgeslagen wachtwoord te houden.",
+      "config.startTlsEnable.label": "STARTTLS inschakelen",
+      "config.startTlsEnable.tooltip": "Versleutel de verbinding. Op poort 465 is de verbinding meteen TLS; op elke andere poort is STARTTLS verplicht en wordt de e-mail nooit onversleuteld verstuurd.",
+      "config.defaultFrom.label": "Standaard e-mailadres afzender",
+      "config.defaultFrom.tooltip": "Wordt gebruikt als een e-mail geen afzender noemt. Laat leeg als elke e-mail zelf een afzender moet hebben.",
+      "config.defaultFrom.placeholder": "noreply@example.com",
+      "config.defaultFromName.label": "Standaardnaam afzender",
+      "config.defaultFromName.tooltip": "De naam die ontvangers zien als de standaardafzender wordt gebruikt. Laat leeg om het e-mailadres te tonen.",
+      "action.send-mail.to.label": "Ontvangers",
+      "action.send-mail.to.tooltip": "Eén of meer ontvangers, gescheiden door een komma of een puntkomma, bijvoorbeeld a@example.com, Jan Jansen <jan@example.com>.",
+      "action.send-mail.cc.label": "CC",
+      "action.send-mail.cc.tooltip": "Eén of meer CC-ontvangers, gescheiden door een komma of een puntkomma.",
+      "action.send-mail.bcc.label": "BCC",
+      "action.send-mail.bcc.tooltip": "Eén of meer BCC-ontvangers, gescheiden door een komma of een puntkomma.",
+      "action.send-mail.replyTo.label": "Antwoorden naar",
+      "action.send-mail.replyTo.tooltip": "Eén of meer adressen waar antwoorden naartoe gaan, gescheiden door een komma of een puntkomma. Laat leeg om antwoorden naar de afzender te sturen.",
+      "action.send-mail.from.label": "E-mailadres afzender",
+      "action.send-mail.from.tooltip": "Het e-mailadres waarvandaan de e-mail wordt verstuurd. Laat leeg om de standaardafzender van de configuratie te gebruiken. De SMTP-server moet het account toestaan om vanaf dit adres te versturen.",
+      "action.send-mail.from.placeholder": "noreply@example.com",
+      "action.send-mail.fromName.label": "Naam afzender",
+      "action.send-mail.fromName.tooltip": "De naam die ontvangers als afzender zien. Laat leeg om het e-mailadres te tonen.",
+      "action.send-mail.subject.label": "Onderwerp",
+      "action.send-mail.subject.tooltip": "Het onderwerp van de e-mail.",
+      "action.send-mail.content.label": "Tekst van de e-mail",
+      "action.send-mail.content.tooltip": "De HTML-tekst van de e-mail. Meestal een procesvariabele, bijvoorbeeld pv:mailHtml, die een eerdere stap heeft gemaakt."
+    }
+  },
+  "configurationSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "host",
+      "port"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "host": {
+        "type": "string",
+        "title": "Host",
+        "minLength": 1,
+        "maxLength": 253
+      },
+      "port": {
+        "type": "integer",
+        "title": "Port",
+        "default": 587,
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "protocol": {
+        "type": "string",
+        "title": "Protocol",
+        "enum": [
+          "smtp",
+          "smtps"
+        ],
+        "default": "smtp"
+      },
+      "auth": {
+        "type": "boolean",
+        "title": "Authentication",
+        "default": true
+      },
+      "username": {
+        "type": "string",
+        "title": "Username",
+        "maxLength": 320
+      },
+      "password": {
+        "type": "string",
+        "title": "Password",
+        "x-secret": true
+      },
+      "startTlsEnable": {
+        "type": "boolean",
+        "title": "Enable STARTTLS",
+        "default": true
+      },
+      "defaultFrom": {
+        "type": "string",
+        "title": "Default sender's email address",
+        "maxLength": 254
+      },
+      "defaultFromName": {
+        "type": "string",
+        "title": "Default sender name",
+        "maxLength": 255
+      }
+    }
+  },
+  "actions": [
+    {
+      "key": "send-mail",
+      "title": "Send mail",
+      "description": "Sends a mail through the configured SMTP server.",
+      "activityTypes": [
+        "SERVICE_TASK_START"
+      ],
+      "properties": [
+        {
+          "key": "to",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "cc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "bcc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "replyTo",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "from",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "fromName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "subject",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "content",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "messageId"
+      ]
+    }
+  ],
+  "provides": [
+    {
+      "contract": "nl.gzac.mail@1",
+      "title": "Mail",
+      "operations": [
+        {
+          "key": "send-rendered",
+          "title": "Send a rendered mail",
+          "input": {
+            "type": "object",
+            "required": [
+              "to",
+              "subject"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "html"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "cc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "bcc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "replyTo": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "from": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 320
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 998
+              },
+              "html": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "contentBase64"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "contentType": {
+                      "type": "string",
+                      "maxLength": 255
+                    },
+                    "contentBase64": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "reference": {
+                "type": "string",
+                "maxLength": 255
+              }
+            }
+          },
+          "outputs": [
+            "messageId"
+          ],
+          "output": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
