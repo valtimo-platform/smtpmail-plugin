@@ -37,9 +37,9 @@ dependencies {
     compileOnly("org.springframework.boot:spring-boot-starter-web")
 
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
-    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("tools.jackson.core:jackson-databind")
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
-    compileOnly("com.fasterxml.jackson.core:jackson-core")
+    compileOnly("tools.jackson.core:jackson-core")
 
     // Testing
     testImplementation("com.ritense.valtimo:building-block")

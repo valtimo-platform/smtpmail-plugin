@@ -18,9 +18,9 @@ package com.ritense.valtimoplugins.smtpmail.dto
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
-import com.fasterxml.jackson.databind.JsonNode
 import com.ritense.valtimoplugins.smtpmail.validation.requireNoControlChars
 import com.ritense.valtimoplugins.smtpmail.validation.requireValidEmail
+import tools.jackson.databind.JsonNode
 
 /** The addresses of one address field, accepting both shapes Valtimo can bind: a single value or a list. */
 data class EmailList(
@@ -47,16 +47,16 @@ data class EmailList(
         fun of(node: JsonNode): EmailList =
             when {
                 node.isNull -> EmailList(emptyList())
-                node.isTextual -> EmailList(listOf(Email(node.textValue())))
-                node.isArray -> EmailList(node.map { Email(it.textValueOrFail()) })
+                node.isString -> EmailList(listOf(Email(node.stringValue())))
+                node.isArray -> EmailList(node.values().map { Email(it.textValueOrFail()) })
                 else -> throw IllegalArgumentException(
                     "Expected an email address or a list of email addresses, but got: $node",
                 )
             }
 
         private fun JsonNode.textValueOrFail(): String {
-            require(isTextual) { "Expected an email address, but got: $this" }
-            return textValue()
+            require(isString) { "Expected an email address, but got: $this" }
+            return stringValue()
         }
     }
 }
